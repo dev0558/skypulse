@@ -1,0 +1,17 @@
+{
+  "name": "skypulse-api",
+  "version": "1.0.0",
+  "description": "SkyPulse Flight Tracker API - proxies ADSB.lol and enriches flight data",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "flightradarapi": "^1.4.0",
+    "node-fetch": "^3.3.2"
+  }
+}

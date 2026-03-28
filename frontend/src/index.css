@@ -1,0 +1,114 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:wght@400;600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --teal: #1B7268;
+  --teal-dark: #145C53;
+  --cream: #F0EBE3;
+  --paper: #FDFBF7;
+  --ink: #1C1814;
+  --muted: #968A7B;
+  --border: #1B7268;
+  --cream-dark: #E0D5C0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-blend-mode: soft-light;
+}
+
+input::placeholder { color: var(--muted); }
+input:focus { outline: none; }
+button { font-family: inherit; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; opacity: 0.5; }
+
+/* ── Animations ── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.4); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes stampAppear {
+  from { opacity: 0; transform: scale(0.8) rotate(0deg); }
+  to { opacity: 0.75; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Dash Panel (vintage double-border frame) ── */
+.dash-panel {
+  background: var(--paper);
+  border: 2px solid var(--teal);
+  border-radius: 4px;
+  position: relative;
+}
+.dash-panel::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--teal);
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 0;
+}
+.dash-panel-title {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 14px;
+  color: var(--teal);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 14px 6px;
+  border-bottom: 1px solid var(--teal);
+  font-weight: 400;
+}
+
+/* ── MapLibre overrides ── */
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+  background: rgba(253,251,247,0.85) !important;
+  border-radius: 2px !important;
+}
+.maplibregl-ctrl-attrib a { color: var(--teal) !important; }
+.maplibregl-ctrl-group {
+  border-radius: 4px !important;
+  border: 1px solid var(--teal) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+.maplibregl-ctrl-group button {
+  background: var(--paper) !important;
+  border-color: var(--teal) !important;
+}
+.maplibregl-ctrl-group button:hover { background: var(--cream) !important; }
+.maplibregl-ctrl-group button + button { border-top: 1px solid var(--teal) !important; }
+
+/* ── Map container - must be above dash-panel::before ── */
+.maplibregl-map { position: relative; z-index: 1; }
+.maplibregl-canvas-container { z-index: 1; }
+.maplibregl-marker { z-index: 2 !important; }
+
+/* ── Aircraft marker ── */
+.aircraft-marker { cursor: pointer; transition: transform 0.8s ease-out; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .dash-grid { grid-template-columns: 1fr !important; }
+}
